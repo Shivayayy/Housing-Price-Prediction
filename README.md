@@ -42,6 +42,12 @@ This ensured that the dataset remained intact without losing valuable records.
 #### 📊 Histogram & Boxplot Analysis for Imputation
 
 To guide the choice between **mean** and **median**, histograms and boxplots were used to study the distribution of key features:
+<img width="1201" height="497" alt="Screenshot 2025-09-09 at 11 46 41 PM" src="https://github.com/user-attachments/assets/7b15c34b-788a-4dd5-980a-366c1cdaecb6" />
+<img width="1200" height="500" alt="Screenshot 2025-09-09 at 11 46 56 PM" src="https://github.com/user-attachments/assets/8ef73cb3-ecd2-42bc-becf-b4caf0fb5dc8" />
+<img width="1200" height="499" alt="Screenshot 2025-09-09 at 11 47 08 PM" src="https://github.com/user-attachments/assets/73e70dc0-82fa-4648-8a6f-b6c00dcb933d" />
+<img width="1199" height="498" alt="Screenshot 2025-09-09 at 11 47 20 PM" src="https://github.com/user-attachments/assets/935d9e65-0c4e-434b-8823-e4d83d87e904" />
+
+
 
 - **Price**
 
