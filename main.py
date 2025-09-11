@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-import matplotlib as mt
+import matplotlib.pyplot as plt
 
 df = pd.read_csv("egypt_real_estate_listings.csv")
 
@@ -9,9 +9,9 @@ print(df.info())
 #Shows all the columns as an object, that is even numeric values are being treated as Strings
 
 #We need to convert this to numeric form!
-cols_to_clean = ["price", "bedrooms", "bathrooms", "size"]
+columns = ["price", "bedrooms", "bathrooms", "size"]
 
-for col in cols_to_clean:
+for col in columns:
     df[col] = pd.to_numeric(
         df[col].replace(r'[^0-9.]', '', regex=True),
         errors='coerce'
@@ -27,6 +27,34 @@ for col in cols_to_clean:
 #Though we can remove these rows, shouldn't impact statistical power of the data, but can impact
 #we can try filling it with median and test the accuracy and try filling it with mean and test the accuracy
 
+
+for col in columns:
+    plt.figure(figsize=(12, 5))
+    
+    # Histogram
+    plt.subplot(1, 2, 1)
+    plt.hist(df[col].dropna(), bins=50, edgecolor='black')
+    plt.xlabel(col.capitalize())
+    plt.ylabel("Frequency")
+    plt.title(f"Distribution of {col.capitalize()}")
+    
+    # Boxplot
+    plt.subplot(1, 2, 2)
+    plt.boxplot(df[col].dropna(), vert=False)
+    plt.xlabel(col.capitalize())
+    plt.title(f"Boxplot of {col.capitalize()}")
+    
+    plt.tight_layout()
+    plt.show()
+
+
+# replacing with median
+
+
+for col in columns:
+    df[col].fillna(df[col].median(),inplace = True)
+    missing_count = df[col].isna().sum()
+    print(missing_count)
 
 
 

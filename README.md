@@ -32,8 +32,29 @@ To ensure the dataset could be analyzed effectively, several steps were taken:
 
 Since the percentage of missing data was very small (all below 3%), removing those records would unnecessarily reduce the size of the dataset. Instead, we replaced missing values using **statistical imputation**:
 
-- The **mean** was considered because it works well for data that follows a normal distribution.
-- The **median** was also considered because it is more robust in the presence of outliers.  
-  This approach preserved the integrity of the dataset while ensuring that valuable records were not discarded.
+- The **mean** works well when the distribution is symmetric and bell-shaped.
+- The **median** is more robust in the presence of skewness and outliers.
+
+This ensured that the dataset remained intact without losing valuable records.
 
 ---
+
+#### 📊 Histogram & Boxplot Analysis for Imputation
+
+To guide the choice between **mean** and **median**, histograms and boxplots were used to study the distribution of key features:
+
+- **Price**
+
+  - Distribution is **heavily right-skewed**, not bell-shaped.
+  - Extreme outliers pull the mean significantly upward.
+  - ✅ **Median is the best choice** for imputation.
+
+- **Bedrooms & Bathrooms**
+
+  - Both are **slightly right-skewed**.
+  - While mean could be used, **median is safer** since it handles skewness better.
+
+- **Size**
+  - Contains **one major outlier** on the right tail.
+  - Using the mean would distort the typical value.
+  - ✅ **Median is the safer choice** here as well.
